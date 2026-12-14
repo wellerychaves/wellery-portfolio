@@ -20,19 +20,21 @@ const Header: React.FC<HeaderProps> = ({ aboutRef, techsRef, portfolioRef, conta
 	};
 
 	const scrollToSection = (section: string) => {
+		const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
 		if (section === "about") {
-			window.scrollTo({ top: adiantaVida(aboutRef), behavior: "smooth" });
+			window.scrollTo({ top: adiantaVida(aboutRef), behavior });
 		} else if (section === "techs") {
-			window.scrollTo({ top: adiantaVida(techsRef), behavior: "smooth" });
+			window.scrollTo({ top: adiantaVida(techsRef), behavior });
 		} else if (section === "portifolio") {
 			window.scrollTo({
 				top: adiantaVida(portfolioRef),
-				behavior: "smooth"
+				behavior
 			});
 		} else if (section === "contact") {
 			window.scrollTo({
 				top: adiantaVida(contactRef),
-				behavior: "smooth"
+				behavior
 			});
 		}
 		handleClick();
@@ -43,7 +45,7 @@ const Header: React.FC<HeaderProps> = ({ aboutRef, techsRef, portfolioRef, conta
 			<MobileHeader>
 				<div className="content">
 					<Logo />
-					<Burguer prop={handleClick} />
+					<Burguer onClick={handleClick} isOpen={isChecked} />
 				</div>
 				<span className="border" />
 
