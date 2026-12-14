@@ -4,7 +4,7 @@ import Burguer from "../Burguer";
 import Logo from "../Logo";
 import { DesktopHeader, MobileHeader } from "./styles";
 
-const Header: React.FC<HeaderProps> = ({ aboutRef, techsRef, portfolioRef, contactRef }) => {
+const Header: React.FC<HeaderProps> = ({ aboutRef, techsRef, contactRef }) => {
 	const [isChecked, setIsChecked] = useState(false);
 	const handleClick = () => {
 		setIsChecked(!isChecked);
@@ -26,11 +26,6 @@ const Header: React.FC<HeaderProps> = ({ aboutRef, techsRef, portfolioRef, conta
 			window.scrollTo({ top: adiantaVida(aboutRef), behavior });
 		} else if (section === "techs") {
 			window.scrollTo({ top: adiantaVida(techsRef), behavior });
-		} else if (section === "portifolio") {
-			window.scrollTo({
-				top: adiantaVida(portfolioRef),
-				behavior
-			});
 		} else if (section === "contact") {
 			window.scrollTo({
 				top: adiantaVida(contactRef),
@@ -72,15 +67,6 @@ const Header: React.FC<HeaderProps> = ({ aboutRef, techsRef, portfolioRef, conta
 									Techs
 								</button>
 							</li>
-							{/*<li className="navBar_li">
-								<button
-									className="buttonReset"
-									type="button"
-									onClick={() => scrollToSection("portifolio")}
-								>
-									Portifolio
-								</button>
-							</li>*/}
 							<li className="navBar_li">
 								<button
 									className="buttonReset"
@@ -120,15 +106,6 @@ const Header: React.FC<HeaderProps> = ({ aboutRef, techsRef, portfolioRef, conta
 									Techs
 								</button>
 							</li>
-							{/*<li>
-								<button
-									type="button"
-									className="buttonReset"
-									onClick={() => scrollToSection("portifolio")}
-								>
-									Portifolio
-								</button>
-							</li>*/}
 							<li>
 								<button
 									type="button"
