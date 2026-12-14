@@ -1,11 +1,16 @@
-import { forwardRef, type Ref, useContext } from "react";
-import { TechsContext } from "../../providers/techs";
+import { forwardRef, type Ref } from "react";
 import Title from "../Title";
 import { Container } from "./styles";
 
-const Skills = (_: unknown, ref: Ref<HTMLDivElement>) => {
-	const { frontEnd, backEnd, database, versionControl, tests, devops, learning } = useContext(TechsContext);
+const frontEnd = ["JavaScript", "TypeScript", "React", "ContextAPI", "HTML5", "Styled Components", "TailwindCSS"];
+const backEnd = ["Node.js", "Bun", "Express", "Honojs", "REST APIs"];
+const database = ["PostgreSQL", "Redis"];
+const versionControl = ["Git", "GitHub"];
+const tests = ["Bun test", "Jest"];
+const devops = ["Docker", "Google Cloud Platform", "Vercel"];
+const learning = ["Next.js", "DrizzleORM"];
 
+const Skills = (_: unknown, ref: Ref<HTMLDivElement>) => {
 	return (
 		<Container ref={ref}>
 			<Title title="My Stacks" />
