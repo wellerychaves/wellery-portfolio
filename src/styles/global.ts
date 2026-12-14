@@ -9,10 +9,6 @@ export default createGlobalStyle`
 		text-decoration: none;
 		color: ${(props) => props.theme.colors.text};
 
-		-webkit-transition: all .4s ease-in-out;
-		-moz-transition: all .4s ease-in-out;
-		-o-transition: all .4s ease-in-out;
-		-ms-transition: all .4s ease-in-out;
 		transition: all .4s ease-in-out;
 
 
