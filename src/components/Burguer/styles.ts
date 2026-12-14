@@ -12,10 +12,6 @@ export const StyledBurguer = styled.button`
 	padding: 0;
 
 	margin: 0;
-	&:focus {
-		outline: none;
-	}
-
 	div {
 		width: 2rem;
 
