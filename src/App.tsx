@@ -1,5 +1,5 @@
 import type React from "react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { type DefaultTheme, ThemeProvider } from "styled-components";
 
@@ -13,10 +13,24 @@ import Skills from "./components/Skills";
 import GlobalStyle from "./styles/global";
 import at from "./styles/themes/at";
 import dark from "./styles/themes/dark";
-import usePersistedState from "./utils/usePersistedState";
 
 const App: React.FC = () => {
-	const [theme, setTheme] = usePersistedState<DefaultTheme>("theme", dark);
+	const [theme, setTheme] = useState<DefaultTheme>(() => {
+		try {
+			const storedTheme = localStorage.getItem("theme");
+			return storedTheme ? ((JSON.parse(storedTheme) as DefaultTheme | null) ?? dark) : dark;
+		} catch {
+			return dark;
+		}
+	});
+
+	useEffect(() => {
+		try {
+			localStorage.setItem("theme", JSON.stringify(theme));
+		} catch {
+			return;
+		}
+	}, [theme]);
 
 	const toggleTheme = () => {
 		setTheme(theme.title === "dark" ? at : dark);
@@ -24,7 +38,6 @@ const App: React.FC = () => {
 
 	const aboutRef = useRef(null);
 	const techsRef = useRef(null);
-	const portfolioRef = useRef(null);
 	const contactRef = useRef(null);
 
 	return (
@@ -46,11 +59,10 @@ const App: React.FC = () => {
 					borderRadius: "3px"
 				}}
 			/>
-			<Header aboutRef={aboutRef} techsRef={techsRef} portfolioRef={portfolioRef} contactRef={contactRef} />
+			<Header aboutRef={aboutRef} techsRef={techsRef} contactRef={contactRef} />
 			<Apresentation />
 			<About ref={aboutRef} />
 			<Skills ref={techsRef} />
-			{/*<Portfolio ref={portfolioRef} />*/}
 			<Contact ref={contactRef} />
 			<Footer toggleTheme={toggleTheme} />
 		</ThemeProvider>
