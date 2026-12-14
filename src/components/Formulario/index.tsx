@@ -6,9 +6,11 @@ import { Form, SubmitButton } from "./styles";
 const Formulario = () => {
 	const sendEmail = (evt: React.FormEvent<HTMLFormElement>) => {
 		evt.preventDefault();
+		const form = evt.currentTarget;
 
-		emailjs.sendForm("service_108055", "template_52rw9bf", evt.currentTarget, "ZmWaCznNTG3x7kLSG").then(
+		emailjs.sendForm("service_108055", "template_52rw9bf", form, "ZmWaCznNTG3x7kLSG").then(
 			(_result) => {
+				form.reset();
 				toast.success("Email successfully sent", {
 					position: "top-right",
 					autoClose: 3499,
@@ -31,18 +33,17 @@ const Formulario = () => {
 				});
 			}
 		);
-		(evt.target as HTMLFormElement).reset();
 	};
 	return (
-		<Form autoComplete="off" onSubmit={(evt) => sendEmail(evt)}>
+		<Form onSubmit={(evt) => sendEmail(evt)}>
 			<div className="inputBox">
-				<input id="Name" required type="text" name="user_name" className="form__field" />
+				<input id="Name" required type="text" name="user_name" autoComplete="name" className="form__field" />
 				<label htmlFor="Name" className="form__label">
 					Name
 				</label>
 			</div>
 			<div className="inputBox">
-				<input id="Email" required type="email" name="user_email" className="form__field" />
+				<input id="Email" required type="email" name="user_email" autoComplete="email" className="form__field" />
 				<label htmlFor="Email" className="form__label">
 					Email
 				</label>
