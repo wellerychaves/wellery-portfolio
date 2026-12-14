@@ -45,7 +45,7 @@ export const Form = styled.form`
 		transform: translateY(-50%);
 
 		font-size: 0.9rem;
-		transition: 0.4s;
+		transition: transform 0.4s, color 0.4s, background-color 0.4s, border-color 0.4s;
 		border-left: 0px solid transparent;
 		border-right: 0px solid transparent;
 
@@ -67,6 +67,12 @@ export const Form = styled.form`
 		background-color: ${(props) => props?.theme?.colors?.background};
 		border-left: 2px solid ${(props) => props?.theme?.colors?.primary};
 		border-right: 2px solid ${(props) => props?.theme?.colors?.primary};
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.form__label {
+			transition: color 0.4s, background-color 0.4s, border-color 0.4s;
+		}
 	}
 
 	@media screen and (min-width: 756px) {
